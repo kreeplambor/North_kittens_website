@@ -103,13 +103,20 @@ section h2 {
 
 /* Новости */
 #news {
-    background: #f8f9fa;
+    background:#f8f9fa;
 }
 
 .news-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
+}
+
+.news-item {
+    --image-corner-radius: 20px;
+    background:white;
+    border-radius: var(--image-corner-radius);
+    padding: 20px;
 }
 
 .news-item > a {
@@ -138,12 +145,12 @@ section h2 {
 }
 
 .news-image-carousel {
-    --image-corner-radius: 20px;
+    --image-corner-radius: inherit;
     --carousel-slide-duration: 350ms;
     position: relative;
-    width: 100%;
+    width: calc(100% + 40px);
     overflow: hidden;
-    margin-bottom: 15px;
+    margin: -20px -20px 15px;
     touch-action: pan-y;
     transition: height 350ms ease;
 }
@@ -266,7 +273,7 @@ section h2 {
 
 /* Деятельность */
 #activities {
-    background: #f8f9fa;
+    background: white;
 }
 
 .activities-grid {
@@ -300,7 +307,7 @@ section h2 {
 
 /* Наши подопечные */
 #cats {
-    background: white;
+    background: #f8f9fa;
 }
 
 .cats-grid {
@@ -386,7 +393,7 @@ section h2 {
 
 /* Помощь */
 #help {
-    background: #f8f9fa;
+    background: white;
 }
 
 .help-options {
@@ -464,28 +471,43 @@ section h2 {
 
 /* Колонтитул */
 footer {
+    position: relative;
     background: #2d3436;
     color: white;
     padding: 40px 0;
-    text-align: center;
+}
+
+footer .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
 }
 
 footer p {
     opacity: 0.8;
 }
 
+.footer-copy {
+    flex: 1;
+    text-align: center;
+}
+
 .github-link {
-    position: fixed;
+    position: absolute;
     right: 20px;
-    bottom: 20px;
+    top: 50%;
     z-index: 101;
     display: grid;
     width: 48px;
     aspect-ratio: 1;
     place-items: center;
+    flex: 0 0 48px;
     border-radius: 50%;
-    background: #24292f;
+    background-color: transparent;
     color: white;
+    text-decoration: none;
+    transform: translateY(-50%);
     transition: transform 0.2s, background-color 0.2s;
 }
 
@@ -495,13 +517,37 @@ footer p {
 }
 
 .github-link:hover {
-    background: #000;
-    transform: translateY(-2px);
+    background-color: #22282a;
 }
 
 .github-link:focus-visible {
     outline: 3px solid #667eea;
     outline-offset: 3px;
+}
+
+/* Страница 404 */
+.not-found {
+    background: white;
+    text-align: center;
+}
+
+.not-found-code {
+    display: block;
+    font-size: 6em;
+    font-weight: 700;
+    line-height: 1;
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.not-found p {
+    max-width: 640px;
+    margin: 0 auto 10px;
+    font-size: 1.15em;
+}
+
+.not-found .telegram_button {
+    margin-top: 30px;
 }
 
 /* Responsive - нужна для мобильных устройств */
@@ -523,10 +569,10 @@ footer p {
         padding: 15px 0.8em;
     }
 
-    .github-link {
-        right: 16px;
-        bottom: 16px;
+    .not-found-code {
+        font-size: 4em;
     }
+
 }
 
 @media (max-width: 264px) {
